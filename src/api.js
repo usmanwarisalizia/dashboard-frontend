@@ -1,5 +1,9 @@
 import axios from 'axios';
-const baseURL = import.meta.env.VITE_BACKEND_URL || 'https://dashboard-backend-bice-ten.vercel.app/api';
+
+// CRA uses process.env.REACT_APP_* (not import.meta.env.VITE_*)
+// Locally, we use '/api' which is proxied to http://localhost:5000 via package.json "proxy" field.
+// In production, set REACT_APP_BACKEND_URL=https://dashboard-backend-bice-ten.vercel.app/api
+const baseURL = process.env.REACT_APP_BACKEND_URL || '/api';
 
 const API = axios.create({ baseURL });
 

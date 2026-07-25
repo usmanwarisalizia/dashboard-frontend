@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { FaHospital, FaLock, FaEnvelope, FaEye, FaEyeSlash, FaShieldAlt } from 'react-icons/fa';
 import toast from 'react-hot-toast';
+import { Eye, EyeOff, Hospital, Lock, Mail, Shield } from 'lucide-react';
+
 
 export default function Login() {
   const { login } = useAuth();
@@ -50,7 +51,7 @@ export default function Login() {
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-5 animate-pulse-glow"
             style={{ background: 'linear-gradient(135deg, #6366f1, #a855f7)', boxShadow: '0 20px 60px rgba(99,102,241,0.5)' }}>
-            <FaHospital className="text-white text-3xl" />
+            <Hospital className="text-white text-3xl" />
           </div>
           <h1 className="text-4xl font-black text-white mb-2">
             Medi<span className="gradient-text">Care</span>
@@ -68,7 +69,7 @@ export default function Login() {
           }}>
 
           <div className="flex items-center gap-2 mb-6">
-            <FaShieldAlt style={{ color: '#6366f1' }} />
+            <Shield style={{ color: '#6366f1' }} />
             <h2 className="text-lg font-bold" style={{ color: dark ? '#ffffff' : '#0f172a' }}>Secure Sign In</h2>
           </div>
 
@@ -76,7 +77,7 @@ export default function Login() {
             <div>
               <label className="label">Email Address</label>
               <div className="relative">
-                <FaEnvelope className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#475569' }} />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#475569' }} />
                 <input
                   type="email" required
                   className="input pl-10"
@@ -90,7 +91,7 @@ export default function Login() {
             <div>
               <label className="label">Password</label>
               <div className="relative">
-                <FaLock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#475569' }} />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#475569' }} />
                 <input
                   type={showPass ? 'text' : 'password'} required
                   className="input pl-10 pr-10"
@@ -101,7 +102,7 @@ export default function Login() {
                 <button type="button" onClick={() => setShowPass(!showPass)}
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors"
                   style={{ color: '#475569' }}>
-                  {showPass ? <FaEyeSlash className="text-sm" /> : <FaEye className="text-sm" />}
+                  {showPass ? <EyeOff className="text-sm" /> : <Eye className="text-sm" />}
                 </button>
               </div>
             </div>

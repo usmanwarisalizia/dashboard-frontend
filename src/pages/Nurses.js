@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import API from '../api';
 import toast from 'react-hot-toast';
-import { FaPlus, FaEdit, FaTrash, FaSearch, FaTimes } from 'react-icons/fa';
+import { Edit, Plus, Search, Trash2, X } from 'lucide-react';
+
 
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const DEPARTMENTS = ['Cardiology','Neurology','Orthopedics','Pediatrics','Gynecology','Dermatology','ENT','Ophthalmology','Psychiatry','General Medicine','Emergency','Radiology','Oncology','Urology'];
@@ -89,13 +90,13 @@ export default function Nurses() {
           <p className="page-subtitle">{nurses.length} nurses registered</p>
         </div>
         <button onClick={openAdd} className="btn-primary self-start sm:self-auto">
-          <FaPlus className="text-xs" /> Add Nurse
+          <Plus className="text-xs" /> Add Nurse
         </button>
       </div>
 
       <div className="card p-4 flex flex-wrap gap-3">
         <div className="search-bar">
-          <FaSearch className="search-icon" />
+          <Search className="search-icon" />
           <input className="search-input" placeholder="Search nurses..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
         <select className="input w-full sm:w-48" value={filterDept} onChange={e => setFilterDept(e.target.value)}>
@@ -140,12 +141,12 @@ export default function Nurses() {
                 <button onClick={() => openEdit(n)}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold"
                   style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.2)' }}>
-                  <FaEdit /> Edit
+                  <Edit /> Edit
                 </button>
                 <button onClick={() => handleDelete(n._id)}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold"
                   style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
-                  <FaTrash /> Delete
+                  <Trash2 /> Delete
                 </button>
               </div>
             </div>
@@ -163,7 +164,7 @@ export default function Nurses() {
               <h2 className="text-lg font-bold text-white">{editing ? 'Edit Nurse' : 'Add New Nurse'}</h2>
               <button onClick={() => setModal(false)} className="w-8 h-8 rounded-xl flex items-center justify-center"
                 style={{ background: 'rgba(255,255,255,0.06)', color: '#64748b' }}>
-                <FaTimes className="text-sm" />
+                <X className="text-sm" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">

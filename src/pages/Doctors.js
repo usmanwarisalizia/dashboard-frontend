@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import API from '../api';
 import toast from 'react-hot-toast';
-import { FaPlus, FaEdit, FaTrash, FaSearch, FaClock, FaStar, FaTimes } from 'react-icons/fa';
+import { Clock, Edit, Plus, Search, Star, Trash2, X } from 'lucide-react';
+
 
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const DEPARTMENTS = ['Cardiology','Neurology','Orthopedics','Pediatrics','Gynecology','Dermatology','ENT','Ophthalmology','Psychiatry','General Medicine','Emergency','Radiology','Oncology','Urology'];
@@ -85,14 +86,14 @@ export default function Doctors() {
           <p className="page-subtitle">{doctors.length} doctors registered</p>
         </div>
         <button onClick={openAdd} className="btn-primary self-start sm:self-auto">
-          <FaPlus className="text-xs" /> Add Doctor
+          <Plus className="text-xs" /> Add Doctor
         </button>
       </div>
 
       {/* Filters */}
       <div className="card p-4 flex flex-wrap gap-3">
         <div className="search-bar">
-          <FaSearch className="search-icon" />
+          <Search className="search-icon" />
           <input className="search-input" placeholder="Search doctors..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
         <select className="input w-full sm:w-48" value={filterDept} onChange={e => setFilterDept(e.target.value)}>
@@ -133,10 +134,10 @@ export default function Doctors() {
               <p className="text-xs mt-1" style={{ color: '#475569' }}>{doc.department}</p>
               <div className="flex items-center gap-3 mt-3">
                 <span className="flex items-center gap-1 text-xs" style={{ color: '#64748b' }}>
-                  <FaStar style={{ color: '#f59e0b' }} />{doc.experience} yrs
+                  <Star style={{ color: '#f59e0b' }} />{doc.experience} yrs
                 </span>
                 <span className="flex items-center gap-1 text-xs" style={{ color: '#64748b' }}>
-                  <FaClock style={{ color: '#06b6d4' }} />{doc.schedule?.length || 0} days
+                  <Clock style={{ color: '#06b6d4' }} />{doc.schedule?.length || 0} days
                 </span>
               </div>
               <p className="text-sm font-bold mt-2" style={{ color: '#34d399' }}>₹{doc.consultationFee}</p>
@@ -144,19 +145,19 @@ export default function Doctors() {
                 <button onClick={() => openEdit(doc)}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200"
                   style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.2)' }}>
-                  <FaEdit /> Edit
+                  <Edit /> Edit
                 </button>
                 <button onClick={() => handleDelete(doc._id)}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200"
                   style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
-                  <FaTrash /> Delete
+                  <Trash2 /> Delete
                 </button>
               </div>
             </div>
           ))}
           {doctors.length === 0 && (
             <div className="col-span-4 text-center py-20" style={{ color: '#334155' }}>
-              <FaSearch className="text-4xl mx-auto mb-3 opacity-30" />
+              <Search className="text-4xl mx-auto mb-3 opacity-30" />
               <p>No doctors found</p>
             </div>
           )}
@@ -171,7 +172,7 @@ export default function Doctors() {
               <h2 className="text-lg font-bold text-white">{editing ? 'Edit Doctor' : 'Add New Doctor'}</h2>
               <button onClick={() => setModal(false)} className="w-8 h-8 rounded-xl flex items-center justify-center transition-all"
                 style={{ background: 'rgba(255,255,255,0.06)', color: '#64748b' }}>
-                <FaTimes className="text-sm" />
+                <X className="text-sm" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
@@ -247,7 +248,7 @@ export default function Doctors() {
               <h2 className="text-lg font-bold text-white">Doctor Details</h2>
               <button onClick={() => setViewDoc(null)} className="w-8 h-8 rounded-xl flex items-center justify-center"
                 style={{ background: 'rgba(255,255,255,0.06)', color: '#64748b' }}>
-                <FaTimes className="text-sm" />
+                <X className="text-sm" />
               </button>
             </div>
             <div className="p-6 space-y-4">

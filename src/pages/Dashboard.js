@@ -1,45 +1,45 @@
 import React, { useEffect, useState } from 'react';
 import API from '../api';
-import { FaUserMd, FaUsers, FaCalendarAlt, FaBuilding, FaArrowUp } from 'react-icons/fa';
-import { FaUserNurse, FaBed } from 'react-icons/fa6';
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend
 } from 'recharts';
+import { ArrowUp, Bed, Building, Calendar, Stethoscope, Syringe, Users } from 'lucide-react';
+
 
 const statCards = (stats) => [
   {
-    icon: <FaUserMd />, label: 'Total Doctors', value: stats?.totalDoctors || 0,
+    icon: <Stethoscope />, label: 'Total Doctors', value: stats?.totalDoctors || 0,
     sub: `${stats?.activeDoctors || 0} active`, trend: '+12%',
     gradient: 'linear-gradient(135deg, #6366f1, #4f46e5)',
     glow: 'rgba(99,102,241,0.4)', bg: 'rgba(99,102,241,0.1)',
   },
   {
-    icon: <FaUserNurse />, label: 'Total Nurses', value: stats?.totalNurses || 0,
+    icon: <Syringe />, label: 'Total Nurses', value: stats?.totalNurses || 0,
     sub: 'On duty', trend: '+8%',
     gradient: 'linear-gradient(135deg, #06b6d4, #0891b2)',
     glow: 'rgba(6,182,212,0.4)', bg: 'rgba(6,182,212,0.1)',
   },
   {
-    icon: <FaUsers />, label: 'Total Patients', value: stats?.totalPatients || 0,
+    icon: <Users />, label: 'Total Patients', value: stats?.totalPatients || 0,
     sub: `${stats?.admittedPatients || 0} admitted`, trend: '+5%',
     gradient: 'linear-gradient(135deg, #a855f7, #9333ea)',
     glow: 'rgba(168,85,247,0.4)', bg: 'rgba(168,85,247,0.1)',
   },
   {
-    icon: <FaCalendarAlt />, label: 'Appointments', value: stats?.totalAppointments || 0,
+    icon: <Calendar />, label: 'Appointments', value: stats?.totalAppointments || 0,
     sub: `${stats?.todayAppointments || 0} today`, trend: '+18%',
     gradient: 'linear-gradient(135deg, #f59e0b, #d97706)',
     glow: 'rgba(245,158,11,0.4)', bg: 'rgba(245,158,11,0.1)',
   },
   {
-    icon: <FaBed />, label: 'Admitted', value: stats?.admittedPatients || 0,
+    icon: <Bed />, label: 'Admitted', value: stats?.admittedPatients || 0,
     sub: 'In wards', trend: '+3%',
     gradient: 'linear-gradient(135deg, #ef4444, #dc2626)',
     glow: 'rgba(239,68,68,0.4)', bg: 'rgba(239,68,68,0.1)',
   },
   {
-    icon: <FaBuilding />, label: 'Departments', value: stats?.departments || 0,
+    icon: <Building />, label: 'Departments', value: stats?.departments || 0,
     sub: 'All active', trend: '0%',
     gradient: 'linear-gradient(135deg, #10b981, #059669)',
     glow: 'rgba(16,185,129,0.4)', bg: 'rgba(16,185,129,0.1)',
@@ -106,7 +106,7 @@ export default function Dashboard() {
   const cards = statCards(stats);
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in w-full overflow-x-hidden">
 
       {/* Welcome Banner */}
       <div className="rounded-2xl p-6 relative overflow-hidden"
@@ -127,19 +127,19 @@ export default function Dashboard() {
       {/* Stat Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
         {cards.map((card, i) => (
-          <div key={i} className="stat-card" style={{ background: card.bg, border: `1px solid ${card.glow.replace('0.4', '0.2')}` }}>
+          <div key={i} className="stat-card min-w-0" style={{ background: card.bg, border: `1px solid ${card.glow.replace('0.4', '0.2')}` }}>
             <div className="flex items-start justify-between mb-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base flex-shrink-0"
                 style={{ background: card.gradient, boxShadow: `0 4px 15px ${card.glow}` }}>
                 {card.icon}
               </div>
               <span className="text-xs font-semibold flex items-center gap-0.5" style={{ color: '#10b981' }}>
-                <FaArrowUp className="text-xs" />{card.trend}
+                <ArrowUp className="text-xs" />{card.trend}
               </span>
             </div>
-            <p className="text-2xl font-black text-white">{card.value}</p>
-            <p className="text-xs font-semibold mt-0.5" style={{ color: '#64748b' }}>{card.label}</p>
-            <p className="text-xs mt-0.5" style={{ color: '#475569' }}>{card.sub}</p>
+            <p className="text-2xl font-black text-white truncate">{card.value}</p>
+            <p className="text-xs font-semibold mt-0.5 truncate" style={{ color: '#64748b' }}>{card.label}</p>
+            <p className="text-xs mt-0.5 truncate" style={{ color: '#475569' }}>{card.sub}</p>
           </div>
         ))}
       </div>
@@ -148,7 +148,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
 
         {/* Area Chart */}
-        <div className="card lg:col-span-2">
+        <div className="card lg:col-span-2 min-w-0 overflow-hidden">
           <div className="flex items-center justify-between mb-5">
             <div>
               <h3 className="font-bold text-white">Weekly Activity</h3>
@@ -182,7 +182,7 @@ export default function Dashboard() {
         </div>
 
         {/* Pie Chart */}
-        <div className="card">
+        <div className="card min-w-0 overflow-hidden">
           <div className="mb-5">
             <h3 className="font-bold text-white">Staff Distribution</h3>
             <p className="text-xs mt-0.5" style={{ color: '#475569' }}>Doctors, nurses & patients</p>
@@ -207,7 +207,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
 
         {/* Bar Chart */}
-        <div className="card">
+        <div className="card min-w-0 overflow-hidden">
           <div className="mb-5">
             <h3 className="font-bold text-white">Overview Stats</h3>
             <p className="text-xs mt-0.5" style={{ color: '#475569' }}>Total vs active comparison</p>
@@ -227,7 +227,7 @@ export default function Dashboard() {
         </div>
 
         {/* Recent Appointments */}
-        <div className="card">
+        <div className="card min-w-0 overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-white">Recent Appointments</h3>
             <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(245,158,11,0.15)', color: '#fbbf24' }}>
@@ -245,9 +245,8 @@ export default function Dashboard() {
                   <p className="font-semibold text-sm text-white truncate">{a.patient?.name}</p>
                   <p className="text-xs truncate" style={{ color: '#475569' }}>Dr. {a.doctor?.name}</p>
                 </div>
-                <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ml-2 flex-shrink-0 ${
-                  a.status === 'scheduled' ? 'badge-admitted' :
-                  a.status === 'completed' ? 'badge-active' : 'badge-critical'}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ml-2 flex-shrink-0 ${a.status === 'scheduled' ? 'badge-admitted' :
+                    a.status === 'completed' ? 'badge-active' : 'badge-critical'}`}>
                   {a.status}
                 </span>
               </div>
@@ -256,7 +255,7 @@ export default function Dashboard() {
         </div>
 
         {/* Recent Patients */}
-        <div className="card">
+        <div className="card min-w-0 overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-white">Recent Patients</h3>
             <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(168,85,247,0.15)', color: '#c084fc' }}>
@@ -278,9 +277,8 @@ export default function Dashboard() {
                   <p className="font-semibold text-sm text-white truncate">{p.name}</p>
                   <p className="text-xs" style={{ color: '#475569' }}>{p.age} yrs • {p.bloodGroup}</p>
                 </div>
-                <span className={`text-xs px-2 py-0.5 rounded-full font-semibold flex-shrink-0 ${
-                  p.status === 'admitted' ? 'badge-admitted' :
-                  p.status === 'critical' ? 'badge-critical' : 'badge-active'}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-semibold flex-shrink-0 ${p.status === 'admitted' ? 'badge-admitted' :
+                    p.status === 'critical' ? 'badge-critical' : 'badge-active'}`}>
                   {p.status}
                 </span>
               </div>

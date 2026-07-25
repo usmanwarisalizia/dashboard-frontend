@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import API from '../api';
 import toast from 'react-hot-toast';
-import { FaPlus, FaEdit, FaTrash, FaSearch, FaCalendarAlt, FaTimes } from 'react-icons/fa';
+import { Calendar, Edit, Plus, Search, Trash2, X } from 'lucide-react';
+
 
 const emptyForm = { patient:'', doctor:'', date:'', timeSlot:'', type:'consultation', status:'scheduled', symptoms:'', diagnosis:'', prescription:'', notes:'', fee:'', paymentStatus:'pending' };
 const TIME_SLOTS = ['08:00 AM','08:30 AM','09:00 AM','09:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','02:00 PM','02:30 PM','03:00 PM','03:30 PM','04:00 PM','04:30 PM','05:00 PM'];
@@ -87,13 +88,13 @@ export default function Appointments() {
           <p className="page-subtitle">{appointments.length} total appointments</p>
         </div>
         <button onClick={openAdd} className="btn-primary self-start sm:self-auto">
-          <FaPlus className="text-xs" /> Book Appointment
+          <Plus className="text-xs" /> Book Appointment
         </button>
       </div>
 
       <div className="card p-4 flex flex-wrap gap-3">
         <div className="search-bar">
-          <FaSearch className="search-icon" />
+          <Search className="search-icon" />
           <input className="search-input" placeholder="Search patient or doctor..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
         <input type="date" className="input w-full sm:w-44" value={filterDate} onChange={e => setFilterDate(e.target.value)} />
@@ -138,7 +139,7 @@ export default function Appointments() {
                     </td>
                     <td className="table-td">
                       <div className="flex items-center gap-2">
-                        <FaCalendarAlt style={{ color: '#6366f1', fontSize: '11px' }} />
+                        <Calendar style={{ color: '#6366f1', fontSize: '11px' }} />
                         <div>
                           <p className="text-sm text-white">{new Date(a.date).toLocaleDateString()}</p>
                           <p className="text-xs" style={{ color: '#475569' }}>{a.timeSlot}</p>
@@ -156,12 +157,12 @@ export default function Appointments() {
                         <button onClick={() => openEdit(a)}
                           className="w-8 h-8 rounded-lg flex items-center justify-center"
                           style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc' }}>
-                          <FaEdit className="text-xs" />
+                          <Edit className="text-xs" />
                         </button>
                         <button onClick={() => handleDelete(a._id)}
                           className="w-8 h-8 rounded-lg flex items-center justify-center"
                           style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171' }}>
-                          <FaTrash className="text-xs" />
+                          <Trash2 className="text-xs" />
                         </button>
                       </div>
                     </td>
@@ -183,7 +184,7 @@ export default function Appointments() {
               <h2 className="text-lg font-bold text-white">{editing ? 'Edit Appointment' : 'Book Appointment'}</h2>
               <button onClick={() => setModal(false)} className="w-8 h-8 rounded-xl flex items-center justify-center"
                 style={{ background: 'rgba(255,255,255,0.06)', color: '#64748b' }}>
-                <FaTimes className="text-sm" />
+                <X className="text-sm" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">

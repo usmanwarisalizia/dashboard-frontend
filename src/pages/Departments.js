@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import API from '../api';
 import toast from 'react-hot-toast';
-import { FaPlus, FaEdit, FaTrash, FaBed, FaTimes } from 'react-icons/fa';
+import { Bed, Edit, Plus, Trash2, X } from 'lucide-react';
+
 
 const emptyForm = { name:'', description:'', totalBeds:0, availableBeds:0, status:'active', icon:'fa-hospital', head:'' };
 
@@ -64,7 +65,7 @@ export default function Departments() {
           <p className="page-subtitle">{departments.length} departments</p>
         </div>
         <button onClick={openAdd} className="btn-primary self-start sm:self-auto">
-          <FaPlus className="text-xs" /> Add Department
+          <Plus className="text-xs" /> Add Department
         </button>
       </div>
 
@@ -83,7 +84,7 @@ export default function Departments() {
                 <div className="flex items-start justify-between mb-4">
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-xl flex-shrink-0"
                     style={{ background: gradient, boxShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
-                    <FaBed />
+                    <Bed />
                   </div>
                   <span className={dept.status === 'active' ? 'badge-active' : 'badge-inactive'}>{dept.status}</span>
                 </div>
@@ -136,12 +137,12 @@ export default function Departments() {
                   <button onClick={() => openEdit(dept)}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold"
                     style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.2)' }}>
-                    <FaEdit /> Edit
+                    <Edit /> Edit
                   </button>
                   <button onClick={() => handleDelete(dept._id)}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold"
                     style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
-                    <FaTrash /> Delete
+                    <Trash2 /> Delete
                   </button>
                 </div>
               </div>
@@ -160,7 +161,7 @@ export default function Departments() {
               <h2 className="text-lg font-bold text-white">{editing ? 'Edit Department' : 'Add Department'}</h2>
               <button onClick={() => setModal(false)} className="w-8 h-8 rounded-xl flex items-center justify-center"
                 style={{ background: 'rgba(255,255,255,0.06)', color: '#64748b' }}>
-                <FaTimes className="text-sm" />
+                <X className="text-sm" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">

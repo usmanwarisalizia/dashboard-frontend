@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import API from '../api';
 import toast from 'react-hot-toast';
-import { FaPlus, FaEdit, FaTrash, FaSearch, FaTint, FaTimes } from 'react-icons/fa';
+import { Droplet, Edit, Plus, Search, Trash2, X } from 'lucide-react';
+
 
 const BLOOD_GROUPS = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
 const emptyForm = { name:'', email:'', phone:'', age:'', gender:'male', bloodGroup:'', address:'', emergencyContact:'', status:'active', ward:'', assignedDoctor:'' };
@@ -60,13 +61,13 @@ export default function Patients() {
           <p className="page-subtitle">{patients.length} patients registered</p>
         </div>
         <button onClick={openAdd} className="btn-primary self-start sm:self-auto">
-          <FaPlus className="text-xs" /> Add Patient
+          <Plus className="text-xs" /> Add Patient
         </button>
       </div>
 
       <div className="card p-4 flex flex-wrap gap-3">
         <div className="search-bar">
-          <FaSearch className="search-icon" />
+          <Search className="search-icon" />
           <input className="search-input" placeholder="Search by name, email, phone..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
         <select className="input w-full sm:w-40" value={filterStatus} onChange={e => setFilterStatus(e.target.value)}>
@@ -115,7 +116,7 @@ export default function Patients() {
                       {p.bloodGroup && (
                         <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-semibold w-fit"
                           style={{ background: 'rgba(239,68,68,0.15)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
-                          <FaTint className="text-xs" />{p.bloodGroup}
+                          <Droplet className="text-xs" />{p.bloodGroup}
                         </span>
                       )}
                     </td>
@@ -133,12 +134,12 @@ export default function Patients() {
                         <button onClick={() => openEdit(p)}
                           className="w-8 h-8 rounded-lg flex items-center justify-center transition-all"
                           style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc' }}>
-                          <FaEdit className="text-xs" />
+                          <Edit className="text-xs" />
                         </button>
                         <button onClick={() => handleDelete(p._id)}
                           className="w-8 h-8 rounded-lg flex items-center justify-center transition-all"
                           style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171' }}>
-                          <FaTrash className="text-xs" />
+                          <Trash2 className="text-xs" />
                         </button>
                       </div>
                     </td>
@@ -161,7 +162,7 @@ export default function Patients() {
               <h2 className="text-lg font-bold text-white">{editing ? 'Edit Patient' : 'Add New Patient'}</h2>
               <button onClick={() => setModal(false)} className="w-8 h-8 rounded-xl flex items-center justify-center"
                 style={{ background: 'rgba(255,255,255,0.06)', color: '#64748b' }}>
-                <FaTimes className="text-sm" />
+                <X className="text-sm" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
@@ -222,7 +223,7 @@ export default function Patients() {
               <h2 className="text-lg font-bold text-white">Patient Details</h2>
               <button onClick={() => setViewPatient(null)} className="w-8 h-8 rounded-xl flex items-center justify-center"
                 style={{ background: 'rgba(255,255,255,0.06)', color: '#64748b' }}>
-                <FaTimes className="text-sm" />
+                <X className="text-sm" />
               </button>
             </div>
             <div className="p-6 space-y-4">

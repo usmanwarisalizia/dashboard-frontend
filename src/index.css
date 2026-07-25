@@ -52,6 +52,10 @@
 
 @layer base {
   * { @apply box-border; }
+  html, body, #root {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
   body {
     font-family: 'Inter', sans-serif;
     background: var(--bg-base);

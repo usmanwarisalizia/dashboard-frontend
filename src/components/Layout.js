@@ -6,12 +6,12 @@ import ChatBot from './ChatBot';
 import { Building, Calendar, Hospital, LayoutDashboard, LogOut, Menu, Moon, Stethoscope, Sun, Syringe, Users, X, UserCircle, Bell } from 'lucide-react';
 
 const navItems = [
-  { to: '/',             icon: LayoutDashboard, label: 'Dashboard',    color: '#6366f1' },
-  { to: '/doctors',      icon: Stethoscope,     label: 'Doctors',      color: '#06b6d4' },
-  { to: '/nurses',       icon: Syringe,         label: 'Nurses',       color: '#10b981' },
-  { to: '/patients',     icon: Users,           label: 'Patients',     color: '#a855f7' },
-  { to: '/appointments', icon: Calendar,        label: 'Appointments', color: '#f59e0b' },
-  { to: '/departments',  icon: Building,        label: 'Departments',  color: '#ef4444' },
+  { to: '/',             icon: LayoutDashboard, label: 'Dashboard',    color: '#22D3EE' },
+  { to: '/doctors',      icon: Stethoscope,     label: 'Doctors',      color: '#2DD4BF' },
+  { to: '/nurses',       icon: Syringe,         label: 'Nurses',       color: '#34D399' },
+  { to: '/patients',     icon: Users,           label: 'Patients',     color: '#8B5CF6' },
+  { to: '/appointments', icon: Calendar,        label: 'Appointments', color: '#FBBF24' },
+  { to: '/departments',  icon: Building,        label: 'Departments',  color: '#FB7185' },
 ];
 
 const routeLabels = {
@@ -35,7 +35,7 @@ const SidebarContent = ({
     <div className="flex items-center gap-3 px-4 py-5 flex-shrink-0"
       style={{ borderBottom: `1px solid ${sidebarBorder}` }}>
       <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 animate-pulse-glow"
-        style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }}>
+        style={{ background: 'linear-gradient(135deg,#22D3EE,#8B5CF6)' }}>
         <Hospital className="text-white text-lg" />
       </div>
       {!collapsed && (
@@ -55,7 +55,7 @@ const SidebarContent = ({
           {({ isActive }) => (
             <>
               <span className="text-base flex-shrink-0"
-                style={{ color: isActive ? (dark ? '#a5b4fc' : '#6366f1') : color }}>
+                style={{ color: isActive ? '#22D3EE' : color }}>
                 <Icon />
               </span>
               {!collapsed && <span className="truncate">{label}</span>}
@@ -70,7 +70,7 @@ const SidebarContent = ({
       {!collapsed && (
         <div className="flex items-center gap-3 px-3 py-2 rounded-xl" style={{ background: userCardBg }}>
           <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-            style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }}>
+            style={{ background: 'linear-gradient(135deg,#22D3EE,#8B5CF6)' }}>
             <UserCircle className="text-white text-sm" />
           </div>
           <div className="min-w-0">
@@ -79,7 +79,7 @@ const SidebarContent = ({
           </div>
         </div>
       )}
-      <button onClick={handleLogout} className="sidebar-link w-full text-left" style={{ color: '#ef4444' }}>
+      <button onClick={handleLogout} className="sidebar-link w-full text-left" style={{ color: '#FB7185' }}>
         <LogOut className="text-base flex-shrink-0" />
         {!collapsed && <span className="truncate">Logout</span>}
       </button>
@@ -99,16 +99,16 @@ export default function Layout({ children }) {
   const currentLabel = routeLabels[location.pathname] || 'Dashboard';
 
   /* ── theme-aware inline styles ── */
-  const sidebarBg    = dark ? 'rgba(255,255,255,0.03)' : '#ffffff';
-  const sidebarBorder= dark ? 'rgba(255,255,255,0.06)' : 'rgba(99,102,241,0.1)';
-  const headerBg     = dark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.9)';
-  const headerBorder = dark ? 'rgba(255,255,255,0.06)' : 'rgba(99,102,241,0.1)';
-  const iconBtnBg    = dark ? 'rgba(255,255,255,0.05)' : 'rgba(99,102,241,0.07)';
-  const iconBtnBorder= dark ? 'rgba(255,255,255,0.08)' : 'rgba(99,102,241,0.12)';
-  const iconBtnColor = dark ? '#64748b' : '#6366f1';
-  const userCardBg   = dark ? 'rgba(255,255,255,0.04)' : 'rgba(99,102,241,0.06)';
-  const nameColor    = dark ? '#f1f5f9' : '#0f172a';
-  const roleColor    = dark ? '#475569' : '#64748b';
+  const sidebarBg     = dark ? '#0F1420'                  : '#ffffff';
+  const sidebarBorder = dark ? '#263244'                  : 'rgba(34,211,238,0.15)';
+  const headerBg      = dark ? 'rgba(8,11,18,0.85)'       : 'rgba(255,255,255,0.92)';
+  const headerBorder  = dark ? '#263244'                  : 'rgba(34,211,238,0.15)';
+  const iconBtnBg     = dark ? 'rgba(34,211,238,0.06)'    : 'rgba(34,211,238,0.07)';
+  const iconBtnBorder = dark ? 'rgba(34,211,238,0.15)'    : 'rgba(34,211,238,0.2)';
+  const iconBtnColor  = dark ? '#22D3EE'                  : '#0891b2';
+  const userCardBg    = dark ? 'rgba(34,211,238,0.05)'    : 'rgba(34,211,238,0.06)';
+  const nameColor     = dark ? '#F8FAFC'                  : '#0f172a';
+  const roleColor     = dark ? '#64748B'                  : '#64748b';
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: 'var(--bg-base)' }}>
@@ -136,9 +136,9 @@ export default function Layout({ children }) {
       <aside className={`lg:hidden fixed left-0 top-0 h-full z-40 flex flex-col transition-transform duration-300 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}
         style={{
           width: '240px',
-          background: dark ? '#0d1225' : '#ffffff',
+          background: dark ? '#0F1420' : '#ffffff',
           borderRight: `1px solid ${sidebarBorder}`,
-          boxShadow: '4px 0 30px rgba(0,0,0,0.3)',
+          boxShadow: '4px 0 30px rgba(0,0,0,0.4)',
         }}>
         <SidebarContent
           collapsed={false}
@@ -183,14 +183,14 @@ export default function Layout({ children }) {
 
           <div className="flex items-center gap-2 sm:gap-3">
 
-            {/* 🌙 / ☀️ Theme Toggle */}
+            {/* Theme Toggle */}
             <button onClick={toggle}
               className="flex items-center justify-center w-9 h-9 rounded-xl transition-all duration-300"
               style={{ background: iconBtnBg, border: `1px solid ${iconBtnBorder}` }}
               title={dark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>
               {dark
-                ? <Sun  style={{ color: '#f59e0b', fontSize: '14px' }} />
-                : <Moon style={{ color: '#6366f1', fontSize: '14px' }} />}
+                ? <Sun  style={{ color: '#FBBF24', fontSize: '14px' }} />
+                : <Moon style={{ color: '#22D3EE', fontSize: '14px' }} />}
             </button>
 
             {/* Notification */}
@@ -198,14 +198,14 @@ export default function Layout({ children }) {
               style={{ background: iconBtnBg, border: `1px solid ${iconBtnBorder}` }}>
               <Bell style={{ color: iconBtnColor, fontSize: '13px' }} />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }} />
+                style={{ background: 'linear-gradient(135deg,#22D3EE,#8B5CF6)' }} />
             </button>
 
             {/* Avatar */}
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl cursor-pointer transition-all"
               style={{ background: iconBtnBg, border: `1px solid ${iconBtnBorder}` }}>
               <div className="w-7 h-7 rounded-full flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }}>
+                style={{ background: 'linear-gradient(135deg,#22D3EE,#8B5CF6)' }}>
                 <UserCircle className="text-white text-sm" />
               </div>
               <span className="text-xs font-semibold hidden sm:block" style={{ color: nameColor }}>
@@ -221,7 +221,7 @@ export default function Layout({ children }) {
         </main>
       </div>
 
-      {/* 🤖 AI ChatBot */}
+      {/* AI ChatBot */}
       <ChatBot />
     </div>
   );
